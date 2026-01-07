@@ -12,20 +12,20 @@ public class TaskCarousel {
     }
 
     public boolean addTask(Task task) {
+        boolean added = false;
 
         if (task != null && !task.isFinished() && !isFull()) {
             for (int i = 0; i < tasks.length; i++) {
                 if (tasks[i] == null) {
                     tasks[i] = task;
                     taskElement++;
-                    return true;
+                    added = true;
+                    break;
                 }
             }
-        }else {
-            return false;
         }
 
-        return false;
+        return added;
     }
 
     public boolean execute() {
@@ -82,3 +82,4 @@ public class TaskCarousel {
         }
     }
 }
+
